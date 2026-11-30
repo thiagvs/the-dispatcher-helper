@@ -39,7 +39,10 @@ type ChecklistStep = {
 
 type CodeRow = {
   code: string;
+  /** Significado em português. */
   description: string;
+  /** Texto original em inglês (também entra na busca). */
+  en: string;
   /** Códigos que estavam circulados no papel (os mais usados). */
   highlight?: boolean;
 };
@@ -53,92 +56,107 @@ type TrainingModule = {
   items: Item[];
 };
 
+const row = (
+  code: string,
+  description: string,
+  en: string,
+  highlight = false,
+): CodeRow => ({ code, description, en, highlight });
+
 /* -------------------------------------------------------------------------- */
 /*  Dados – Checklist de Ramp Clearance                                       */
 /*  Fonte: Finnair Altéa FM Ramp Clearance Checklist (HEL-KFC / 06OCT23)      */
 /* -------------------------------------------------------------------------- */
 
 const CHECKLIST: ChecklistStep[] = [
-  { id: "1", title: "Check that LIR is received (if not, contact CLC)" },
-  { id: "2", title: "Start Up and Log-in to Altéa FM" },
-  { id: "3", title: "Select Ramp from Applications menu (JFE only)" },
-  { id: "4", title: "Search for correct flight" },
+  { id: "1", title: "Verifique se o LIR foi recebido (se não, contate o CLC)" },
+  { id: "2", title: "Inicie e faça login no Altéa FM" },
+  { id: "3", title: "Selecione Ramp no menu Applications (somente JFE)" },
+  { id: "4", title: "Procure o voo correto" },
   {
     id: "5",
-    title: "Subscribe messages and add agent details (including phone number)",
+    title:
+      "Assine (Subscribe) as mensagens e adicione os dados do agente (incluindo o número de telefone)",
   },
   {
     id: "6",
     title:
-      "Check that aircraft registration in LIR, Altéa FM and actual registration of the aircraft matches",
+      "Confira se a matrícula da aeronave no LIR, no Altéa FM e a matrícula real da aeronave são iguais",
   },
   {
     id: "7",
-    title: "If any changes to LIR are required use Altéa Messenger to notify CLC",
+    title:
+      "Se for necessária qualquer alteração no LIR, use o Altéa Messenger para avisar o CLC",
   },
   {
     id: "8",
     title:
-      "When final loading figures are received from loaders update Altéa FM accordingly",
+      "Ao receber os números finais de carregamento dos carregadores, atualize o Altéa FM de acordo",
     items: [
-      { text: "Update/correct ULD serial numbers" },
+      { text: "Atualize/corrija os números de série dos ULDs" },
       {
-        text: "Check that loaded cargo and mail matches with FM. If weights do not match, update the correct Gross Weights to Altéa FM.",
+        text: "Confira se a carga (cargo) e a mala postal (mail) carregadas batem com o FM. Se os pesos não baterem, atualize os pesos brutos (Gross Weights) corretos no Altéa FM.",
       },
       {
-        text: "Wait until you have received final loading data from the loading group",
+        text: "Aguarde até receber os dados finais de carregamento da equipe de carregamento",
       },
       {
-        text: "First update actual baggage pieces on each non-rest baggage commodity to match actual loading of the compartment or ULD. Amount of pieces of every baggage commodity must be in finalized status:",
+        text: "Primeiro, atualize a quantidade real de bagagens em cada commodity de bagagem que não seja “rest”, para refletir o carregamento real do compartimento ou ULD. A quantidade de peças de toda commodity de bagagem deve estar com status Finalized:",
         children: [
           {
-            text: "JFE: overwritten with correct number of pieces (confirmed, font turns bold), even if there are no change or pieces is zero",
+            text: "JFE: sobrescreva com o número correto de peças (confirmado quando a fonte fica em negrito), mesmo que não haja alteração ou que o número de peças seja zero",
           },
-          { text: "Mobile Ramp: change baggage commodity to Finalized -status" },
+          {
+            text: "Mobile Ramp: mude a commodity de bagagem para o status Finalized",
+          },
         ],
       },
       {
-        text: "This will ensure baggage figures of finalized commodities will not change when updating rest positions.",
+        text: "Isso garante que os números de bagagem das commodities finalizadas não mudem ao atualizar as posições “rest”.",
       },
       {
-        text: "After all non-rest baggage commodities have been updated and finalized, update number of baggage pieces in Rest Locations (if rest is updated before other baggage of same commodity is finalized, rest will move to next non-finalized position)",
+        text: "Depois que todas as commodities de bagagem não “rest” forem atualizadas e finalizadas, atualize o número de bagagens nas Rest Locations (se o “rest” for atualizado antes de as demais bagagens da mesma commodity serem finalizadas, o “rest” vai para a próxima posição não finalizada)",
       },
       {
-        text: "Update LDM and/or CPM SI supplementary information if any additional info is required to notify arriving station",
+        text: "Atualize a informação suplementar (SI) do LDM e/ou CPM, se for necessário avisar a estação de chegada",
       },
     ],
   },
   {
     id: "9",
-    title: "Ramp Clear all positions only after:",
+    title: "Faça o Ramp Clear de todas as posições somente depois de:",
     items: [
       {
-        text: "Load updated to Altéa FM match with actual loading of the aircraft",
+        text: "Carga atualizada no Altéa FM igual ao carregamento real da aeronave",
       },
     ],
-    note: "Successful Ramp Clearance will update all positions in grey colour (JFE) / green background (Mobile) and Ramp Status will change to RF. Depending on Altéa FM system settings and amount of changes made, Ramp Summary confirmation screen might need to be accepted.",
+    note: "Um Ramp Clearance bem-sucedido deixa todas as posições em cinza (JFE) / fundo verde (Mobile) e o Ramp Status muda para RF. Dependendo das configurações do Altéa FM e da quantidade de alterações feitas, pode ser necessário aceitar a tela de confirmação do Ramp Summary.",
   },
   {
     id: "10",
     title:
-      "After Ramp Clearance is complete, CLC will issue Final Loadsheet (based on reported load) to pilots",
+      "Após concluir o Ramp Clearance, o CLC emitirá o Final Loadsheet (com base na carga reportada) para os pilotos",
   },
   {
     id: "11",
     title:
-      "Any changes to load after Ramp Clearance shall be informed to CLC immediately",
+      "Qualquer alteração na carga após o Ramp Clearance deve ser informada ao CLC imediatamente",
   },
 ];
 
 const UNABLE_TO_MODIFY: ChecklistStep = {
   id: "unable",
   title:
-    "If person responsible for Ramp Clearance is unable to modify load in Altéa FM according to what is actually loaded",
+    "Se a pessoa responsável pelo Ramp Clearance não conseguir modificar a carga no Altéa FM conforme o que foi realmente carregado",
   items: [
-    { text: "Do not finalize Ramp Clearance with load that is not matching actual loading" },
-    { text: "Inform final loading details to CLC (e.g. with Altéa Messenger)" },
     {
-      text: "CLC will update Altéa FM accordingly and create Final Loadsheet based on reported figures",
+      text: "Não finalize o Ramp Clearance com carga que não corresponde ao carregamento real",
+    },
+    {
+      text: "Informe os detalhes finais do carregamento ao CLC (ex.: pelo Altéa Messenger)",
+    },
+    {
+      text: "O CLC atualizará o Altéa FM e criará o Final Loadsheet com base nos números reportados",
     },
   ],
 };
@@ -149,98 +167,157 @@ const UNABLE_TO_MODIFY: ChecklistStep = {
 
 const STATUS_GROUPS: CodeGroup[] = [
   {
-    title: "General Flight Status",
+    title: "Status geral do voo (General Flight Status)",
     rows: [
-      { code: "GO", description: "Open" },
-      { code: "GX", description: "Cancelled" },
-      { code: "GS", description: "Suspended" },
-      { code: "GL", description: "Locked" },
-      { code: "GD", description: "Departed", highlight: true },
+      row("GO", "Aberto", "Open"),
+      row("GX", "Cancelado", "Cancelled"),
+      row("GS", "Suspenso", "Suspended"),
+      row("GL", "Bloqueado", "Locked"),
+      row("GD", "Partiu", "Departed", true),
     ],
   },
   {
-    title: "Loadcontrol Status",
+    title: "Status do Loadcontrol",
     rows: [
-      { code: "LO", description: "Loadcontrol Open" },
-      { code: "LC", description: "Closed – Load Distribution is approved by Loadcontroller" },
-      { code: "LL", description: "Closed – Load Distribution needs to be approved by Loadcontroller" },
-      { code: "LSF", description: "Loadsheet Finalised – Final Loadsheet is issued", highlight: true },
-      { code: "LX", description: "Loadcontrol Cancelled" },
-      { code: "LI", description: "Loadcontrol Ignored – Check-In only Flight" },
+      row("LO", "Loadcontrol aberto", "Loadcontrol Open"),
+      row(
+        "LC",
+        "Fechado – a distribuição de carga foi aprovada pelo Loadcontroller",
+        "Closed – Load Distribution is approved by Loadcontroller",
+      ),
+      row(
+        "LL",
+        "Fechado – a distribuição de carga precisa ser aprovada pelo Loadcontroller",
+        "Closed – Load Distribution needs to be approved by Loadcontroller",
+      ),
+      row(
+        "LSF",
+        "Loadsheet finalizado – o Final Loadsheet foi emitido",
+        "Loadsheet Finalised – Final Loadsheet is issued",
+        true,
+      ),
+      row("LX", "Loadcontrol cancelado", "Loadcontrol Cancelled"),
+      row(
+        "LI",
+        "Loadcontrol ignorado – voo somente com check-in",
+        "Loadcontrol Ignored – Check-In only Flight",
+      ),
     ],
   },
   {
-    title: "Ramp Status",
+    title: "Status da rampa (Ramp Status)",
     rows: [
-      { code: "RN", description: "Ramp Not Open" },
-      { code: "RO", description: "Ramp Open – set when Loading Instruction / Report (LIR) is created" },
-      { code: "RF", description: "Ramp Finalised – all positions have been Ramp Cleared", highlight: true },
-      { code: "RS", description: "Ramp Suspended" },
-      { code: "RX", description: "Ramp Cancelled" },
+      row("RN", "Rampa não aberta", "Ramp Not Open"),
+      row(
+        "RO",
+        "Rampa aberta – definido quando o LIR (Loading Instruction / Report) é criado",
+        "Ramp Open – set when Loading Instruction / Report (LIR) is created",
+      ),
+      row(
+        "RF",
+        "Rampa finalizada – todas as posições passaram por Ramp Clearance",
+        "Ramp Finalised – all positions have been Ramp Cleared",
+        true,
+      ),
+      row("RS", "Rampa suspensa", "Ramp Suspended"),
+      row("RX", "Rampa cancelada", "Ramp Cancelled"),
     ],
   },
   {
-    title: "Acceptance Status",
+    title: "Status de aceitação (Acceptance Status)",
     rows: [
-      { code: "AN", description: "Acceptance Not Open – Check-In figures are not present" },
-      { code: "AO", description: "Acceptance Open" },
-      { code: "AG", description: "Acceptance Closing – Gate acceptance only" },
-      { code: "AC", description: "Acceptance Closed" },
-      { code: "AF", description: "Acceptance Finalised – All passengers boarded", highlight: true },
-      { code: "AS", description: "Acceptance Suspended – No acceptance actions can be performed" },
-      { code: "AI", description: "Acceptance Ignored – Weight and Balance flight only" },
+      row(
+        "AN",
+        "Aceitação não aberta – não há números de check-in",
+        "Acceptance Not Open – Check-In figures are not present",
+      ),
+      row("AO", "Aceitação aberta", "Acceptance Open"),
+      row(
+        "AG",
+        "Aceitação em fechamento – somente aceitação no portão",
+        "Acceptance Closing – Gate acceptance only",
+      ),
+      row("AC", "Aceitação fechada", "Acceptance Closed"),
+      row(
+        "AF",
+        "Aceitação finalizada – todos os passageiros embarcaram",
+        "Acceptance Finalised – All passengers boarded",
+        true,
+      ),
+      row(
+        "AS",
+        "Aceitação suspensa – nenhuma ação de aceitação pode ser executada",
+        "Acceptance Suspended – No acceptance actions can be performed",
+      ),
+      row(
+        "AI",
+        "Aceitação ignorada – voo somente de peso e balanceamento",
+        "Acceptance Ignored – Weight and Balance flight only",
+      ),
     ],
   },
   {
-    title: "Onload Status",
+    title: "Status de carregamento (Onload Status)",
     rows: [
-      { code: "ON", description: "Onload Not Finalised" },
-      { code: "OF", description: "Onload Finalised" },
+      row("ON", "Onload não finalizado", "Onload Not Finalised"),
+      row("OF", "Onload finalizado", "Onload Finalised"),
     ],
   },
   {
-    title: "Boarding Status",
+    title: "Status de embarque (Boarding Status)",
     rows: [
-      { code: "BN", description: "Boarding Not Open" },
-      { code: "BO", description: "Boarding Open" },
-      { code: "BC", description: "Boarding Closed", highlight: true },
-      { code: "BI", description: "Boarding Ignored – Weight and Balance flight only" },
-      { code: "BS", description: "Boarding Suspended" },
+      row("BN", "Embarque não aberto", "Boarding Not Open"),
+      row("BO", "Embarque aberto", "Boarding Open"),
+      row("BC", "Embarque fechado", "Boarding Closed", true),
+      row(
+        "BI",
+        "Embarque ignorado – voo somente de peso e balanceamento",
+        "Boarding Ignored – Weight and Balance flight only",
+      ),
+      row("BS", "Embarque suspenso", "Boarding Suspended"),
     ],
   },
 ];
 
 const COMMODITY_GROUPS: CodeGroup[] = [
   {
-    title: "Altéa FM AY Load Commodities",
+    title: "Commodities de carga da AY (Altéa FM AY Load Commodities)",
     rows: [
-      { code: "BB", description: "Local Baggage (including possible rush baggage)" },
-      { code: "BF", description: "Priority Baggage" },
-      {
-        code: "BT",
-        description:
-          "Transfer Baggage (including possible rush if tagged onwards from HEL) (applicability depends on AY DCS set-ups, connection time variable)",
-      },
-      {
-        code: "BH",
-        description:
-          "Hot Connection Transfer Baggage (applicability depends on AY DCS set-ups, connection time variable)",
-      },
-      {
-        code: "BL",
-        description:
-          "Long Transfer Baggage (applicability depends on AY DCS set-ups, connection time variable)",
-      },
-      { code: "C", description: "Cargo" },
-      { code: "M", description: "Mail" },
-      { code: "E", description: "Equipment (used for e.g. Flight Kit)" },
-      { code: "D", description: "Crew Baggage" },
-      {
-        code: "Z",
-        description:
-          "Miscellaneous load (used as a workaround for e.g. AVI, WCH, CSU, EIC, EXP if not included in other commodities)",
-      },
-      { code: "X", description: "Empty ULD" },
+      row(
+        "BB",
+        "Bagagem local (inclui possível bagagem rush)",
+        "Local Baggage (including possible rush baggage)",
+      ),
+      row("BF", "Bagagem prioritária", "Priority Baggage"),
+      row(
+        "BT",
+        "Bagagem de transferência (inclui possível rush se etiquetada adiante a partir de HEL) (aplicação depende da configuração do AY DCS; tempo de conexão variável)",
+        "Transfer Baggage (including possible rush if tagged onwards from HEL) (applicability depends on AY DCS set-ups, connection time variable)",
+      ),
+      row(
+        "BH",
+        "Bagagem de transferência de conexão curta (Hot Connection) (aplicação depende da configuração do AY DCS; tempo de conexão variável)",
+        "Hot Connection Transfer Baggage (applicability depends on AY DCS set-ups, connection time variable)",
+      ),
+      row(
+        "BL",
+        "Bagagem de transferência longa (aplicação depende da configuração do AY DCS; tempo de conexão variável)",
+        "Long Transfer Baggage (applicability depends on AY DCS set-ups, connection time variable)",
+      ),
+      row("C", "Carga", "Cargo"),
+      row("M", "Mala postal", "Mail"),
+      row(
+        "E",
+        "Equipamento (usado, por exemplo, para Flight Kit)",
+        "Equipment (used for e.g. Flight Kit)",
+      ),
+      row("D", "Bagagem da tripulação", "Crew Baggage"),
+      row(
+        "Z",
+        "Carga diversa (usada como alternativa para, por exemplo, AVI, WCH, CSU, EIC, EXP quando não incluídos em outras commodities)",
+        "Miscellaneous load (used as a workaround for e.g. AVI, WCH, CSU, EIC, EXP if not included in other commodities)",
+      ),
+      row("X", "ULD vazio", "Empty ULD"),
     ],
   },
 ];
@@ -251,95 +328,105 @@ const COMMODITY_GROUPS: CodeGroup[] = [
 
 const TRAINING: TrainingModule[] = [
   {
-    title: "AY Centralised Load Control (CLC) Process Overview",
+    title: "Visão geral do processo do Centralised Load Control (CLC) da AY",
     duration: "1 h",
     remarks:
-      "Focus on ramp responsibilities, messaging and flight file. Training focus of subjects based on individual needs and background.",
+      "Foco nas responsabilidades da rampa, nas mensagens e no flight file. O foco do treinamento nos temas depende das necessidades e da experiência de cada pessoa.",
     items: [
       {
-        text: "Responsibilities",
+        text: "Responsabilidades",
         children: [
           { text: "Ramp GHSP" },
           { text: "Passenger GHSP" },
-          { text: "Flight Crew" },
-          { text: "Cargo" },
+          { text: "Tripulação de voo (Flight Crew)" },
+          { text: "Carga (Cargo)" },
           { text: "Centralised Load Control (CLC)" },
         ],
       },
-      { text: "NOTOC procedure" },
-      { text: "Messaging" },
+      { text: "Procedimento NOTOC" },
+      { text: "Mensagens (Messaging)" },
       { text: "Flight file" },
-      { text: "Correct timing of ramp clearance" },
-      { text: "AY load commodities" },
+      { text: "Momento correto do Ramp Clearance" },
+      { text: "Commodities de carga da AY" },
     ],
   },
   {
-    title: "Altéa FM application and Ramp Clearance / System Training Part",
+    title: "Aplicação Altéa FM e Ramp Clearance / Parte de treinamento no sistema",
     duration: "2,5 h",
     remarks:
-      "Terminology of some items might vary depending if desktop or mobile Ramp Altéa FM is in use.",
+      "A terminologia de alguns itens pode variar conforme o Altéa FM Ramp em uso seja o desktop ou o mobile.",
     items: [
       {
-        text: "Altéa FM Ramp Application walkthrough (demonstrated by trainer to trainees)",
+        text: "Demonstração da aplicação Altéa FM Ramp (feita pelo instrutor para os alunos)",
         children: [
-          { text: "Signing in" },
-          { text: "Contact Details -Screen" },
-          { text: "Search/Find Flight" },
-          { text: "Add Agent and Subscribe Messages" },
-          { text: "Status bar, Flight Statuses, Menus" },
-          { text: "Compartment layout" },
-          { text: "Updating ULD serial numbers" },
-          { text: "Modifying cargo and mail weights" },
-          { text: "Modifying baggage pieces" },
-          { text: "Special baggage" },
-          { text: "Moving load" },
-          { text: "Splitting load" },
-          { text: "Moving/swapping ULD positions" },
-          { text: "Deleting/adding ULDs or DG/SL -codes (contact CLC)" },
-          { text: "Offloading items" },
-          { text: "Finalising Ramp Clearance" },
-          { text: "Supplementary Information updates, AY policy regarding SI-information" },
-          { text: "Messenger -function" },
-          { text: "Documents -tab, retrieving and printing of documents" },
-          { text: "Flight Info -tab" },
-          { text: "Passenger -tab" },
-          { text: "Contacts -tab" },
+          { text: "Login (Signing in)" },
+          { text: "Tela de contatos (Contact Details)" },
+          { text: "Buscar/encontrar voo (Search/Find Flight)" },
+          { text: "Adicionar agente e assinar mensagens (Add Agent and Subscribe Messages)" },
+          { text: "Barra de status, status do voo, menus" },
+          { text: "Layout dos compartimentos (Compartment layout)" },
+          { text: "Atualizar números de série dos ULDs" },
+          { text: "Modificar pesos de carga e mala postal" },
+          { text: "Modificar quantidade de bagagens" },
+          { text: "Bagagem especial (Special baggage)" },
+          { text: "Mover carga (Moving load)" },
+          { text: "Dividir carga (Splitting load)" },
+          { text: "Mover/trocar posições de ULD" },
+          { text: "Excluir/adicionar ULDs ou códigos DG/SL (contatar o CLC)" },
+          { text: "Descarregar itens (Offloading items)" },
+          { text: "Finalizar o Ramp Clearance" },
+          {
+            text: "Atualizações de Supplementary Information (SI), política da AY sobre informações de SI",
+          },
+          { text: "Função Messenger" },
+          { text: "Aba Documents: buscar e imprimir documentos" },
+          { text: "Aba Flight Info" },
+          { text: "Aba Passenger" },
+          { text: "Aba Contacts" },
         ],
       },
-      { text: "Altéa FM Ramp Clearance hands-on exercises for trainees (Altéa skilling environment)" },
+      {
+        text: "Exercícios práticos de Ramp Clearance no Altéa FM para os alunos (ambiente de treinamento Altéa)",
+      },
     ],
   },
   {
-    title: "Other Topics",
+    title: "Outros temas",
     duration: "0,5 h",
-    remarks: "Training focus of subjects based on individual needs and background.",
+    remarks:
+      "O foco do treinamento nos temas depende das necessidades e da experiência de cada pessoa.",
     items: [
-      { text: "Communication with CLC's" },
-      { text: "AY LMC procedure" },
+      { text: "Comunicação com os CLCs" },
+      { text: "Procedimento AY LMC" },
       {
-        text: "Safety aspects",
+        text: "Aspectos de segurança",
         children: [
-          { text: "relation of load reporting to weight and balance calculations and flight safety" },
           {
-            text: "Mistake prevention (proper cross-check of inputted data before finalising Ramp Clearance)",
+            text: "Relação entre o reporte de carga, os cálculos de peso e balanceamento e a segurança do voo",
           },
           {
-            text: "Clear communication, verbal transmission of data and readback procedure",
+            text: "Prevenção de erros (conferir corretamente os dados inseridos antes de finalizar o Ramp Clearance)",
+          },
+          {
+            text: "Comunicação clara, transmissão verbal de dados e procedimento de readback (repetição para confirmação)",
           },
         ],
       },
       {
-        text: "Backup procedures",
-        children: [{ text: "Manual load reporting" }, { text: "System failures" }],
+        text: "Procedimentos de contingência (Backup)",
+        children: [
+          { text: "Reporte manual de carga" },
+          { text: "Falhas de sistema" },
+        ],
       },
     ],
   },
   {
-    title: "On the Job Tutoring",
-    duration: "Minimum 2 flights",
+    title: "Acompanhamento em serviço (On the Job Tutoring)",
+    duration: "Mínimo de 2 voos",
     remarks:
-      "OTJ and amount of required flights is based on individual needs and background.",
-    items: [{ text: "Ramp Clearing live flights with tutor" }],
+      "O OTJ e a quantidade de voos necessários dependem das necessidades e da experiência de cada pessoa.",
+    items: [{ text: "Fazer o Ramp Clearance de voos reais acompanhado por um tutor" }],
   },
 ];
 
@@ -499,7 +586,7 @@ function ChecklistPanel() {
       <SearchField
         value={query}
         onChange={setQuery}
-        label="Buscar no checklist (ex.: LIR, baggage, CLC, JFE)"
+        label="Buscar no checklist (ex.: LIR, bagagem, CLC, JFE)"
       />
 
       <Stack spacing={1.5}>
@@ -564,19 +651,28 @@ function CodeTable({ group, query }: { group: CodeGroup; query: string }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {group.rows.map((row) => (
-              <TableRow key={row.code} hover>
+            {group.rows.map((r) => (
+              <TableRow key={r.code} hover>
                 <TableCell>
                   <Chip
                     size="small"
-                    label={<Highlight text={row.code} query={query} />}
-                    color={row.highlight ? "primary" : "default"}
-                    variant={row.highlight ? "filled" : "outlined"}
+                    label={<Highlight text={r.code} query={query} />}
+                    color={r.highlight ? "primary" : "default"}
+                    variant={r.highlight ? "filled" : "outlined"}
                     sx={{ fontWeight: 700, minWidth: 44 }}
                   />
                 </TableCell>
                 <TableCell>
-                  <Highlight text={row.description} query={query} />
+                  <Typography variant="body2">
+                    <Highlight text={r.description} query={query} />
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: "block" }}
+                  >
+                    <Highlight text={r.en} query={query} />
+                  </Typography>
                 </TableCell>
               </TableRow>
             ))}
@@ -594,7 +690,9 @@ function CodesPanel() {
     groups
       .map((g) => ({
         ...g,
-        rows: g.rows.filter((r) => matches(query, r.code, r.description, g.title)),
+        rows: g.rows.filter((r) =>
+          matches(query, r.code, r.description, r.en, g.title),
+        ),
       }))
       .filter((g) => g.rows.length > 0);
 
@@ -606,11 +704,12 @@ function CodesPanel() {
       <SearchField
         value={query}
         onChange={setQuery}
-        label="Buscar código ou significado (ex.: RF, locked, baggage)"
+        label="Buscar código ou significado (ex.: RF, bloqueado, locked, bagagem)"
       />
 
       <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 2 }}>
-        Códigos em azul são os que estavam circulados no papel.
+        Códigos em azul são os que estavam circulados no papel. Abaixo de cada
+        significado está o texto original em inglês.
       </Typography>
 
       {status.length === 0 && commodities.length === 0 ? (
@@ -620,7 +719,7 @@ function CodesPanel() {
           {status.length > 0 && (
             <Box>
               <Typography variant="h6" sx={{ mb: 1.5 }}>
-                Altéa DCS Flight Status Indicators
+                Indicadores de status de voo (Altéa DCS)
               </Typography>
               <Stack spacing={2}>
                 {status.map((g) => (
@@ -633,7 +732,7 @@ function CodesPanel() {
           {commodities.length > 0 && (
             <Box>
               <Typography variant="h6" sx={{ mb: 1.5 }}>
-                Load Commodities
+                Commodities de carga
               </Typography>
               <Stack spacing={2}>
                 {commodities.map((g) => (
@@ -668,7 +767,7 @@ function TrainingPanel() {
       <SearchField
         value={query}
         onChange={setQuery}
-        label="Buscar no programa de treinamento (ex.: messenger, backup, OTJ)"
+        label="Buscar no programa de treinamento (ex.: messenger, contingência, OTJ)"
       />
 
       <Stack spacing={1.5}>
