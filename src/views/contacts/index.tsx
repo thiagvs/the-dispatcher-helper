@@ -96,6 +96,7 @@ export default function Contacts() {
       icon: <EmailIcon sx={{ color: '#f472b6' }} />,
       color: '#f472b6',
       items: [
+        { label: 'Email das operações', value: 'Opscoordination.fao@portway.pt' },
         { label: 'Supervisão Pax', value: 'supervisaopaxfao@portway.pt', type: 'email' },
         { label: 'Suporte Ops', value: 'Opssupport.fao@portway.pt', type: 'email' }
       ]

@@ -7,12 +7,13 @@ import WorkIcon from "@mui/icons-material/Work";
 import PhoneIcon from "@mui/icons-material/Phone";
 import FolderCopyIcon from '@mui/icons-material/FolderCopy';
 import TableViewIcon from '@mui/icons-material/TableView';
+import AirplanemodeActiveIcon from '@mui/icons-material/AirplanemodeActive';
 
 const NavigatorCustom: React.FC = () => {
     const [value, setValue] = React.useState(0);
     const navigate = useNavigate();
 
-    const routes = ["/", "/delays", "/tips", "/contacts", "/rights"];
+    const routes = ["/", "/finnair", "/delays", "/tips", "/contacts", "/rights"];
 
     return (
         <>
@@ -28,6 +29,7 @@ const NavigatorCustom: React.FC = () => {
                     }}
                 >
                     <BottomNavigationAction label="Carregamento" style={{'color': '#9ca3af'}} icon={<WorkIcon />} />
+                    <BottomNavigationAction label="Finnair" style={{'color': '#9ca3af'}} icon={<AirplanemodeActiveIcon />} />
                     <BottomNavigationAction label="Delays" style={{'color': '#9ca3af'}} icon={<TableViewIcon />} />
                     <BottomNavigationAction label="Dicas" style={{'color': '#9ca3af'}} icon={<ViewListIcon />} />
                     <BottomNavigationAction label="Contatos e informações" style={{'color': '#9ca3af'}} icon={<PhoneIcon />} />
