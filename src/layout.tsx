@@ -6,6 +6,7 @@ import Tips from "./views/tips";
 import CompaniesRights from "./views/rights";
 import CustomFooter from "./components/customFooter"; // Certifique-se de importar o Footer aqui
 import Delays from "./views/delays";
+import FinnairReferencePage from "./views/finnair";
 
 const MainLayout = () => {
     return (
@@ -19,6 +20,7 @@ const MainLayout = () => {
                             <Route path="/contacts" element={<Contacts />} />
                             <Route path="/delays" element={<Delays />} />
                             <Route path="/rights" element={<CompaniesRights />} />
+                            <Route path="/finnair" element={<FinnairReferencePage />} />
                         </Routes>
                     </div>
                     <CustomFooter />
