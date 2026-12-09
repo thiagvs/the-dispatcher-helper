@@ -19,7 +19,7 @@ const options: { role: Role; title: string; subtitle: string; icon: JSX.Element 
     },
     {
         role: "acolhimento",
-        title: "Acolhimento",
+        title: "Check-in (Balcão)",
         subtitle: "Comandos de reserva e apoio ao passageiro",
         icon: <SupportAgentIcon sx={{ fontSize: 40 }} />,
     },

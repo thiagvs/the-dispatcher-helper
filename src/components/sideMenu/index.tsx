@@ -50,7 +50,7 @@ const menuByRole: Record<Role, MenuItem[]> = {
 
 const roleLabel: Record<Role, string> = {
     dispatcher: "Dispatcher",
-    acolhimento: "Acolhimento",
+    acolhimento: "Check-in (Balcão)",
 };
 
 const DRAWER_WIDTH = 280;
