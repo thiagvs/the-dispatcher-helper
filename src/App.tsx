@@ -1,4 +1,3 @@
-import Footer from "./components/customFooter";
 import MainLayout from "./layout";
 
 function App() {
@@ -6,7 +5,6 @@ function App() {
     // <AuthWrapper>
       <div className="min-h-screen flex flex-col">
         <MainLayout />
-        <Footer />
       </div>
     // </AuthWrapper>
 
