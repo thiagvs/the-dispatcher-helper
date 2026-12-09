@@ -164,7 +164,7 @@ export default function Contacts() {
                 bgcolor: '#1e293b',
                 border: '1px solid #334155',
                 borderRadius: 2.5,
-                height: '100%'
+                '&:hover': { borderColor: '#38bdf8' }
               }}
             >
               {/* Título da Categoria */}
